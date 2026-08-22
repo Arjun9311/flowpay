@@ -1,0 +1,146 @@
+/* ==========================================================================
+   FlowPay Centralized Design Tokens & Theme Architecture
+   ========================================================================== */
+
+:root {
+  /* Common Brand Tokens (Monad Purple / Indigo) */
+  --color-primary: #7c3aed;
+  --color-primary-hover: #6d28d9;
+  --color-primary-active: #5b21b6;
+  --color-primary-subtle: rgba(124, 58, 237, 0.12);
+  --color-primary-border: rgba(124, 58, 237, 0.28);
+  --color-primary-gradient: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+
+  /* Semantic Feedback */
+  --color-success: #10b981;
+  --color-success-subtle: rgba(16, 185, 129, 0.12);
+  --color-success-border: rgba(16, 185, 129, 0.25);
+  
+  --color-warning: #f59e0b;
+  --color-warning-subtle: rgba(245, 158, 11, 0.12);
+  --color-warning-border: rgba(245, 158, 11, 0.25);
+  
+  --color-error: #ef4444;
+  --color-error-subtle: rgba(239, 68, 68, 0.12);
+  --color-error-border: rgba(239, 68, 68, 0.25);
+
+  --color-pink: #ec4899;
+  --color-pink-subtle: rgba(236, 72, 153, 0.12);
+  --color-pink-border: rgba(236, 72, 153, 0.25);
+
+  /* Geometry & Physics */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 30px;
+  --radius-full: 9999px;
+
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   Dark Theme (Default)
+   ========================================================================== */
+:root,
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-app: #0b0d14;
+  --bg-surface: #121521;
+  --bg-surface-elevated: #181c2b;
+  --bg-surface-hover: #1e2336;
+  --bg-surface-subtle: #0f121d;
+  --bg-input: #0a0c13;
+  --bg-modal: #121522;
+  --bg-card-glass: rgba(18, 21, 33, 0.85);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Typography */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #0f172a;
+
+  /* Chat Bubbles */
+  --chat-bubble-me: #7c3aed;
+  --chat-bubble-me-text: #ffffff;
+  --chat-bubble-other: #181c2b;
+  --chat-bubble-other-text: #f1f5f9;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 36px -4px rgba(0, 0, 0, 0.6);
+  --shadow-primary: 0 8px 24px -4px rgba(124, 58, 237, 0.35);
+}
+
+/* ==========================================================================
+   Light Theme (Premium Soft Off-White & Crisp Surfaces)
+   ========================================================================== */
+.light {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-app: #f6f8fc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-hover: #f1f4fa;
+  --bg-surface-subtle: #edf1f7;
+  --bg-input: #f8fafd;
+  --bg-modal: #ffffff;
+  --bg-card-glass: rgba(255, 255, 255, 0.9);
+
+  /* Borders */
+  --border-subtle: #edf0f5;
+  --border-default: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Typography */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+
+  /* Chat Bubbles */
+  --chat-bubble-me: #7c3aed;
+  --chat-bubble-me-text: #ffffff;
+  --chat-bubble-other: #ffffff;
+  --chat-bubble-other-text: #0f172a;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 14px -1px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 16px 32px -4px rgba(15, 23, 42, 0.1), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+  --shadow-primary: 0 8px 20px -3px rgba(124, 58, 237, 0.22);
+}
+
+/* ==========================================================================
+   Utility Token Classes
+   ========================================================================== */
+.bg-app { background-color: var(--bg-app); }
+.bg-surface { background-color: var(--bg-surface); }
+.bg-surface-elevated { background-color: var(--bg-surface-elevated); }
+.bg-surface-subtle { background-color: var(--bg-surface-subtle); }
+.bg-surface-hover:hover { background-color: var(--bg-surface-hover); }
+
+.border-theme-subtle { border-color: var(--border-subtle); }
+.border-theme { border-color: var(--border-default); }
+.border-theme-strong { border-color: var(--border-strong); }
+
+.text-theme-primary { color: var(--text-primary); }
+.text-theme-secondary { color: var(--text-secondary); }
+.text-theme-muted { color: var(--text-muted); }
+
+.shadow-theme-sm { box-shadow: var(--shadow-sm); }
+.shadow-theme-md { box-shadow: var(--shadow-md); }
+.shadow-theme-lg { box-shadow: var(--shadow-lg); }
+.shadow-theme-primary { box-shadow: var(--shadow-primary); }
