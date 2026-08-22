@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "./**/*.{js,jsx,ts,tsx}";
+@source "../index.html";
 @import "./styles/theme.css";
 
 @layer base {
