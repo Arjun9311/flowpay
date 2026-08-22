@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:contract": "hardhat test",
+    "deploy:monad": "hardhat run scripts/deployFlowPayRegistry.cjs --network monadTestnet"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.112.3",
@@ -25,9 +29,16 @@
     "wagmi": "^3.7.6"
   },
   "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.8",
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "@nomicfoundation/hardhat-network-helpers": "^3.0.11",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.4",
+    "chai": "^4.5.0",
+    "dotenv": "^17.4.2",
+    "hardhat": "^2.22.18",
     "oxlint": "^1.75.0",
     "vite": "^8.2.0"
   }

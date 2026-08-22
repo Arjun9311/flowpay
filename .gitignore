@@ -13,6 +13,11 @@ dist-ssr
 *.local
 .env
 .env.*
+artifacts
+cache
+coverage
+typechain
+typechain-types
 
 # Editor directories and files
 .vscode/*

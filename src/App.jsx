@@ -12,6 +12,7 @@ import ActivityPage from './pages/ActivityPage'
 import SplitPage from './pages/SplitPage'
 import WalletPage from './pages/WalletPage'
 import ProfilePage from './pages/ProfilePage'
+import LandingPage from './pages/LandingPage'
 
 import SendModal from './components/payment/SendModal'
 import GiftModal from './components/payment/GiftModal'
@@ -545,12 +546,27 @@ function FlowPayApp() {
   )
 }
 
+// Lightweight hash-based router — no new dependencies
+function useHashRoute() {
+  const [hash, setHash] = useState(() => window.location.hash)
+  useEffect(() => {
+    const handler = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', handler)
+    return () => window.removeEventListener('hashchange', handler)
+  }, [])
+  return hash
+}
+
 export default function App() {
+  const hash = useHashRoute()
+  // #/app or #/app/* → existing application
+  const isApp = hash === '#/app' || hash.startsWith('#/app/')
+
   return (
     <WagmiProvider config={wagmiConfig}>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
-          <FlowPayApp />
+          {isApp ? <FlowPayApp /> : <LandingPage />}
         </ThemeProvider>
       </QueryClientProvider>
     </WagmiProvider>
